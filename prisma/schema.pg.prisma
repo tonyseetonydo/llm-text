@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Site {
+  id          String       @id @default(cuid())
+  url         String
+  name        String?
+  markdown    String?
+  summary     String?
+  monitoring  Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  crawlRuns   CrawlRun[]
+}
+
+model CrawlRun {
+  id            String         @id @default(cuid())
+  siteId        String
+  site          Site           @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  status        String         @default("pending")
+  stage         String?
+  error         String?
+  startedAt     DateTime       @default(now())
+  finishedAt    DateTime?
+  pageSnapshots PageSnapshot[]
+}
+
+model PageSnapshot {
+  id              String   @id @default(cuid())
+  crawlRunId      String
+  crawlRun        CrawlRun @relation(fields: [crawlRunId], references: [id], onDelete: Cascade)
+  siteId          String
+  url             String
+  canonicalUrl    String?
+  title           String?
+  h1              String?
+  metaDescription String?
+  normalizedText  String?
+  contentHash     String?
+  section         String?
+  included        Boolean  @default(false)
+  includeReasons  String   @default("[]")
+  excludeReasons  String   @default("[]")
+  score           Int      @default(0)
+}
+
+model PageSummary {
+  id                   String   @id @default(cuid())
+  canonicalUrl         String
+  contentHash          String
+  summary              String
+  summaryModel         String
+  summaryPromptVersion Int      @default(1)
+  createdAt            DateTime @default(now())
+
+  @@unique([canonicalUrl, contentHash])
+}

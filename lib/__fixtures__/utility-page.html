@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login — Acme</title>
+  <meta name="description" content="Log in to your Acme account.">
+  <link rel="canonical" href="https://acme.example.com/login">
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/signup">Sign up</a>
+  </nav>
+  <main>
+    <h1>Log in</h1>
+    <form action="/auth/login" method="POST">
+      <input type="email" name="email" placeholder="Email">
+      <input type="password" name="password" placeholder="Password">
+      <button type="submit">Log in</button>
+    </form>
+    <a href="/forgot-password">Forgot password?</a>
+  </main>
+</body>
+</html>

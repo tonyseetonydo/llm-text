@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://acme.example.com/</loc><lastmod>2024-01-01</lastmod></url>
+  <url><loc>https://acme.example.com/features</loc></url>
+  <url><loc>https://acme.example.com/pricing</loc></url>
+  <url><loc>https://acme.example.com/docs</loc></url>
+  <url><loc>https://acme.example.com/docs/getting-started</loc></url>
+  <url><loc>https://acme.example.com/docs/api</loc></url>
+  <url><loc>https://acme.example.com/about</loc></url>
+  <url><loc>https://acme.example.com/blog</loc></url>
+  <url><loc>https://acme.example.com/blog/post-1</loc></url>
+  <url><loc>https://acme.example.com/blog/post-2</loc></url>
+  <url><loc>https://acme.example.com/careers</loc></url>
+  <url><loc>https://acme.example.com/security</loc></url>
+  <url><loc>https://acme.example.com/privacy</loc></url>
+  <url><loc>https://acme.example.com/terms</loc></url>
+  <url><loc>https://acme.example.com/login</loc></url>
+  <url><loc>https://acme.example.com/signup</loc></url>
+  <url><loc>https://acme.example.com/account</loc></url>
+</urlset>
